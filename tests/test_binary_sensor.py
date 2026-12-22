@@ -181,9 +181,9 @@ class TestBinarySensorEntity:
         assert entity.icon == "mdi:access-point-network"
 
         device_info = entity.device_info
-        assert device_info["identifiers"] == {(DOMAIN, TEST_SERIAL_NUMBER)}
-        assert device_info["manufacturer"] == "4-noks"
-        assert device_info["serial_number"] == TEST_SERIAL_NUMBER
+        assert device_info.identifiers == {(DOMAIN, TEST_SERIAL_NUMBER)}
+        assert device_info.manufacturer == "4-noks"
+        assert device_info.serial_number == TEST_SERIAL_NUMBER
 
     def test_handle_coordinator_update_writes_state(self, mock_coordinator) -> None:
         """A coordinator refresh writes the entity state."""
