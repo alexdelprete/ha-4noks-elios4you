@@ -231,13 +231,13 @@ class TestSwitchEntity:
 
         device_info = switch.device_info
 
-        assert device_info["identifiers"] == {(DOMAIN, TEST_SERIAL_NUMBER)}
-        assert device_info["manufacturer"] == "4-noks"
-        assert device_info["model"] == "Elios4you"
-        assert device_info["name"] == TEST_NAME
-        assert device_info["serial_number"] == TEST_SERIAL_NUMBER
-        assert device_info["sw_version"] == "1.0 / 2.0"
-        assert device_info["hw_version"] == "3.0"
+        assert device_info.identifiers == {(DOMAIN, TEST_SERIAL_NUMBER)}
+        assert device_info.manufacturer == "4-noks"
+        assert device_info.model == "Elios4you"
+        assert device_info.name == TEST_NAME
+        assert device_info.serial_number == TEST_SERIAL_NUMBER
+        assert device_info.sw_version == "1.0 / 2.0"
+        assert device_info.hw_version == "3.0"
 
 
 class TestSwitchTurnOnOff:
