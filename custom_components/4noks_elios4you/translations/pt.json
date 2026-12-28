@@ -199,6 +199,42 @@
       "s2w_wlan_version": {
         "name": "Versao Wlan Wifi"
       },
+      "cm_state": {
+        "name": "Estado da ligação"
+      },
+      "cm_consecutive_failures": {
+        "name": "Falhas consecutivas da ligação"
+      },
+      "cm_backoff_seconds_remaining": {
+        "name": "Espera restante da ligação"
+      },
+      "cm_connects_succeeded": {
+        "name": "Ligações bem-sucedidas"
+      },
+      "cm_connect_failures": {
+        "name": "Falhas de ligação"
+      },
+      "cm_reuse_hits": {
+        "name": "Reutilizações da ligação"
+      },
+      "cm_commands_sent": {
+        "name": "Comandos enviados"
+      },
+      "cm_commands_failed": {
+        "name": "Comandos falhados"
+      },
+      "cm_commands_retried": {
+        "name": "Comandos repetidos"
+      },
+      "cm_silent_timeouts": {
+        "name": "Tempos limite sem resposta"
+      },
+      "cm_forced_aborts": {
+        "name": "Interrupções forçadas da ligação"
+      },
+      "cm_last_error": {
+        "name": "Último erro da ligação"
+      },
       "rcap_channel": {
         "name": "Canal ZigBee"
       },
@@ -246,6 +282,9 @@
     }
   },
   "exceptions": {
+    "connection_timeout": {
+      "message": "Tempo limite excedido ao ligar a {device_name}"
+    },
     "telnet_connection_error": {
       "message": "Falha ao ligar ao dispositivo Elios4You em {host}:{port} (tempo limite: {timeout}s)"
     },
