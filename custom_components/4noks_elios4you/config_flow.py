@@ -11,7 +11,6 @@ from typing import Any
 
 import probatio
 
-from homeassistant import config_entries
 from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
@@ -82,7 +81,6 @@ class Elios4YouConfigFlow(ConfigFlow, domain=DOMAIN):
     """4-noks Elios4You config flow."""
 
     VERSION = 3
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
 
     def __init__(self) -> None:
         """Initialize the config flow."""

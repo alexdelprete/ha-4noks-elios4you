@@ -4,6 +4,7 @@
   "categories": ["energy.meters_monitoring"],
   "codeowners": ["@alexdelprete"],
   "config_flow": true,
+  "connectivity": ["network"],
   "dhcp": [
     { "hostname": "e4u-*" },
     { "macaddress": "20F85E*" },

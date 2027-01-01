@@ -6,13 +6,18 @@ https://github.com/alexdelprete/ha-4noks-elios4you
 from __future__ import annotations
 
 from datetime import timedelta
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
 # Direct imports using symlink (fournoks_elios4you -> 4noks_elios4you)
 from custom_components.fournoks_elios4you.const import CONF_SCAN_INTERVAL, DOMAIN, VERSION
-from custom_components.fournoks_elios4you.diagnostics import async_get_config_entry_diagnostics
+from custom_components.fournoks_elios4you.diagnostics import (
+    ISSUE_KEYS_TO_REDACT,
+    async_get_config_entry_diagnostics,
+)
+from custom_components.fournoks_elios4you.repairs import create_connection_issue
+from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
 from homeassistant.core import HomeAssistant
 
@@ -284,3 +289,15 @@ class TestDiagnostics:
 
         coordinator = result["coordinator"]
         assert coordinator["update_interval_seconds"] is None
+
+
+def test_issue_placeholders_are_redacted() -> None:
+    """What identifies the installation is redacted in exported repair issues."""
+    with patch("custom_components.fournoks_elios4you.repairs.ir.async_create_issue") as create:
+        create_connection_issue(MagicMock(), "id", "secret name", "secret.host", 5001)
+    assert create.call_count == 1
+    for call in create.call_args_list:
+        placeholders = async_redact_data(
+            call.kwargs["translation_placeholders"], ISSUE_KEYS_TO_REDACT
+        )
+        assert "secret" not in str(placeholders)

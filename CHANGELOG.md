@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Minimum supported Home Assistant version raised to 2026.11.0** - the integration uses APIs
-  introduced in 2026.11; the Marketplace will not offer this update to older cores.
+- **Minimum supported Home Assistant version raised to 2026.12.0** - the integration uses an API
+  introduced in 2026.12; the Marketplace will not offer this update to older cores.
 - **Connection repair issue linked to the integration entry** - it appears on the integration's
   page and is removed together with the entry.
 - **Marketplace category and quality tier** - the manifest declares the
@@ -19,12 +19,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   voluptuous. No user-visible change.
 - **Development tooling** - tests run on `pytest-homeassistant` 2026.11.0, the test package
   published by Home Assistant core.
+- **Marketplace connectivity filter** - the manifest declares `network`.
+- **Repair issues in downloaded diagnostics are redacted** - from Home Assistant 2027.1 on, the
+  device name and its host no longer show in the repair issues that the file holds.
+- **An unreachable device is logged once at info level, not as an error** - with the reason, and
+  once more when it answers again. Other failures, such as invalid data, are still errors.
 
 ### Fixed
 
 - **Connection repair issue left over after a restart** - an issue raised before a Home
   Assistant restart is now cleared by the first successful poll once the device answers again;
   before, it stayed until the next outage.
+- **Setup on Home Assistant 2027.5 and later** - removed the connection class constant that
+  Home Assistant deletes in 2027.5; with it the integration would no longer have loaded.
 
 ### Removed
 

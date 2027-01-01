@@ -13,6 +13,7 @@ import pytest
 # Direct imports using symlink (fournoks_elios4you -> 4noks_elios4you)
 from custom_components.fournoks_elios4you import coordinator as _elios4you_coordinator
 from custom_components.fournoks_elios4you.api import TelnetCommandError, TelnetConnectionError
+from custom_components.fournoks_elios4you.connection_manager import ConnectionUnavailableError
 from custom_components.fournoks_elios4you.const import (
     CONF_ENABLE_REPAIR_NOTIFICATION,
     CONF_FAILURES_THRESHOLD,
@@ -25,8 +26,9 @@ from custom_components.fournoks_elios4you.const import (
 )
 from custom_components.fournoks_elios4you.coordinator import Elios4YouCoordinator
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
+from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.update_coordinator import UpdateFailed
+from homeassistant.helpers.update_coordinator import UpdateFailed, UpdateFailedUnreachable
 
 from .conftest import TEST_HOST, TEST_NAME, TEST_PORT, TEST_SCAN_INTERVAL, TEST_SERIAL_NUMBER
 from .test_config_flow import MockConfigEntry
@@ -1088,3 +1090,59 @@ class TestCoordinatorMacAddress:
             coordinator = Elios4YouCoordinator(mock_hass, entry)
 
         assert coordinator.conf_mac == ""
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        TelnetConnectionError(TEST_HOST, TEST_PORT, 5, "no route to the device"),
+        ConnectionUnavailableError("no route to the device"),
+    ],
+)
+async def test_outage_is_logged_once_at_info(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture, error: Exception
+) -> None:
+    """A device that cannot be reached is not an error in the log, and is logged once."""
+    caplog.set_level("INFO")
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={CONF_NAME: TEST_NAME, CONF_HOST: TEST_HOST, CONF_PORT: TEST_PORT},
+        options={CONF_SCAN_INTERVAL: TEST_SCAN_INTERVAL},
+    )
+    with patch.object(_elios4you_coordinator, "Elios4YouAPI") as mock_api_class:
+        mock_api_class.return_value.async_get_data = AsyncMock(side_effect=error)
+        coordinator = Elios4YouCoordinator(hass, entry)
+        await coordinator.async_refresh()
+        await coordinator.async_refresh()
+
+    assert isinstance(coordinator.last_exception, UpdateFailedUnreachable)
+    messages = [
+        (record.levelname, record.getMessage())
+        for record in caplog.records
+        if record.name.endswith(".coordinator") and "unavailable" in record.getMessage()
+    ]
+    assert len(messages) == 1
+    assert messages[0][0] == "INFO"
+    assert "no route to the device" in messages[0][1]
+    assert not [record for record in caplog.records if record.levelname == "ERROR"]
+
+
+@pytest.mark.parametrize("error", [TelnetCommandError("@dat", "no reply"), ValueError("no reply")])
+async def test_other_failures_are_logged_as_errors(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture, error: Exception
+) -> None:
+    """A device that answers but fails is logged as an error, with the reason."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={CONF_NAME: TEST_NAME, CONF_HOST: TEST_HOST, CONF_PORT: TEST_PORT},
+        options={CONF_SCAN_INTERVAL: TEST_SCAN_INTERVAL},
+    )
+    with patch.object(_elios4you_coordinator, "Elios4YouAPI") as mock_api_class:
+        mock_api_class.return_value.async_get_data = AsyncMock(side_effect=error)
+        coordinator = Elios4YouCoordinator(hass, entry)
+        await coordinator.async_refresh()
+
+    assert type(coordinator.last_exception) is UpdateFailed
+    errors = [r.getMessage() for r in caplog.records if r.levelname == "ERROR"]
+    assert len(errors) == 1
+    assert "no reply" in errors[0]
