@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Development tooling** - tests run on `pytest-homeassistant` 2026.11.0, the test package
   published by Home Assistant core.
 - **Marketplace connectivity filter** - the manifest declares `network`.
+- **Repair issues in downloaded diagnostics are redacted** - from Home Assistant 2027.1 on, the
+  device name and its host no longer show in the repair issues that the file holds.
 
 ### Fixed
 
