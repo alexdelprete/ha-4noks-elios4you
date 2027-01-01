@@ -1,7 +1,7 @@
 # HA Custom Component for 4-noks Elios4you energy monitoring device
 
 <!-- BEGIN SHARED:repo-sync:badges -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 [![GitHub Release](https://img.shields.io/github/v/release/alexdelprete/ha-4noks-elios4you?style=for-the-badge)](https://github.com/alexdelprete/ha-4noks-elios4you/releases)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-donate-yellow?style=for-the-badge&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/alexdelprete)
@@ -126,7 +126,9 @@ gentle behaviour through an explicit state machine
   family as the counter loss on power failure above, but user-triggered.
 
 <!-- BEGIN SHARED:repo-sync:installation -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Installation
 
@@ -149,6 +151,8 @@ integration is not listed in the catalog, add the repository by link:
 1. Extract the `custom_components/4noks_elios4you` folder
 1. Copy it to your Home Assistant `config/custom_components/` directory
 1. Restart Home Assistant
+
+<!-- ha-marketplace:exclude-end -->
 
 <!-- END SHARED:repo-sync:installation -->
 
@@ -759,7 +763,7 @@ ruff check . --fix
 - **Release**: Automatically creates ZIP on GitHub release publish
 
 <!-- BEGIN SHARED:repo-sync:contributing -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 ## Contributing
 
@@ -787,7 +791,7 @@ _If you like this integration, I'll gladly accept some quality coffee, but pleas
 [![BuyMeCoffee][buymecoffee-button]][buymecoffee]
 
 <!-- BEGIN SHARED:repo-sync:license -->
-<!-- Synced by repo-sync on 2026-11-06 -->
+<!-- Synced by repo-sync on 2027-01-01 -->
 
 ## License
 
