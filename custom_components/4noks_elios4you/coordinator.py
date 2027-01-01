@@ -11,10 +11,15 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 from homeassistant.util import dt as dt_util
 
 from .api import Elios4YouAPI, TelnetCommandError, TelnetConnectionError
+from .connection_manager import ConnectionUnavailableError
 from .const import (
     CONF_ENABLE_REPAIR_NOTIFICATION,
     CONF_FAILURES_THRESHOLD,
@@ -286,7 +291,11 @@ class Elios4YouCoordinator(DataUpdateCoordinator[bool]):
                 if self._recovery_script:
                     await self._execute_recovery_script()
 
-            raise UpdateFailed from ex
+            # A device that cannot be reached is logged once at info level; one that
+            # accepts the connection but does not answer a command is an error
+            if isinstance(ex, (TelnetConnectionError, ConnectionUnavailableError)):
+                raise UpdateFailedUnreachable(str(ex)) from ex
+            raise UpdateFailed(str(ex)) from ex
 
         return self.last_update_status
 
