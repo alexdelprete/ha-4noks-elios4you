@@ -846,10 +846,6 @@ class TestConfigFlowAttributes:
         """Test ConfigFlow VERSION is set correctly."""
         assert Elios4YouConfigFlow.VERSION == 3
 
-    def test_config_flow_connection_class(self) -> None:
-        """Test ConfigFlow CONNECTION_CLASS is set correctly."""
-        assert Elios4YouConfigFlow.CONNECTION_CLASS == config_entries.CONN_CLASS_LOCAL_POLL
-
     def test_config_flow_domain(self) -> None:
         """Test ConfigFlow domain is set correctly."""
         # The domain is set via the class decorator, verify it matches expected

@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Connection repair issue left over after a restart** - an issue raised before a Home
   Assistant restart is now cleared by the first successful poll once the device answers again;
   before, it stayed until the next outage.
+- **Setup on Home Assistant 2027.5 and later** - removed the connection class constant that
+  Home Assistant deletes in 2027.5; with it the integration would no longer have loaded.
 
 ### Removed
 
